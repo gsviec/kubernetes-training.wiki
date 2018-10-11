@@ -76,10 +76,10 @@ Hiện tại chúng tôi kết nối tới cluster là kubernetes, kế đến b
 
 ```
 thien at thien in ~/github/kubernetes on next-kube*
-$ kubectl config set-context dev --namespace=development --cluster=kubernetes
+$ kubectl config set-context dev --namespace=development --cluster=kubernetes --user=kubernetes-admin
 Context "dev" created.
 thien at thien in ~/github/kubernetes on next-kube*
-$ kubectl config set-context testing --namespace=testing --cluster=kubernetes
+$ kubectl config set-context testing --namespace=testing --cluster=kubernetes --user=kubernetes-admin
 Context "testing" created.
 thien at thien in ~/github/kubernetes on next-kube*
 $ 
