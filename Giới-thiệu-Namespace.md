@@ -8,5 +8,38 @@ NAME           STATUS    AGE
 default        Active    61d
 kube-public    Active    61d
 kube-system    Active    61d
-tiller-world   Active    51d
 ```
+### Tạo một namespace mới
+
+Bạn tạo một tập tin namespace-dev.json với nội dung như sau:
+
+```
+{
+  "kind": "Namespace",
+  "apiVersion": "v1",
+  "metadata": {
+    "name": "development",
+    "labels": {
+      "name": "development"
+    }
+  }
+}
+```
+
+sau đó bạn chạy lệnh này để tạo một namespace với name là development
+
+```
+kubectl apply -f namespace-dev.json
+```
+Bạn sẽ thấy một tin nhắn xác nhận thành công như bên dưới, hoặc bạn cũng có thể chạy lại lệnh giống như bên trên đễ xác nhận lại:
+
+```
+namespace/development created
+$ kubectl get namespaces --show-labels
+NAME           STATUS    AGE       LABELS
+default        Active    61d       <none>
+development    Active    6m13s     name=development
+kube-public    Active    61d       <none>
+kube-system    Active    61d       <none>
+```
+
