@@ -42,4 +42,57 @@ development    Active    6m13s     name=development
 kube-public    Active    61d       <none>
 kube-system    Active    61d       <none>
 ```
+Làm tương tự như cách trên bạn cũng có thể tạo cho namespace `testing` hay `staging`
 
+### Tạo một deployment với namespace tương ứng
+
+Trước khi tạo môt pod hoặc một deployment bạn hãy kiểm tra xem bạn đang kết nối tới  cluster nào (curent context):
+
+```
+$ kubectl config view
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: REDACTED
+    server: https://192.168.10.64:6443
+  name: kubernetes
+contexts:
+- context:
+    cluster: kubernetes
+    user: kubernetes-admin
+  name: gsviec-traning
+current-context: gsviec-traning
+kind: Config
+preferences: {}
+users:
+- name: kubernetes-admin
+  user:
+    client-certificate-data: REDACTED
+    client-key-data: REDACTED
+$ kubectl config current-context
+gsviec-traning
+```
+Hiện tại chúng tôi kết nối tới cluster là kubernetes, kế đến bạn cần phải định nghĩa nội dung(context) cho tương ứng mỗi namespace, bạn cần chú ý tới 2 giá trị sau ***cluster*** và ***user***
+
+```
+thien at thien in ~/github/kubernetes on next-kube*
+$ kubectl config set-context dev --namespace=development --cluster=kubernetes
+Context "dev" created.
+thien at thien in ~/github/kubernetes on next-kube*
+$ kubectl config set-context testing --namespace=testing --cluster=kubernetes
+Context "testing" created.
+thien at thien in ~/github/kubernetes on next-kube*
+$ 
+```
+Vậy là bạn đã tạo xong 2 môi trường dev và testing trên cùng một cluster thông qua namespace, ví dụ bạn muốn deploy lên môi trường dev nghĩa là trên namespace development thì chạy lệnh sau:
+
+```
+$ kubectl config use-context dev
+Switched to context "dev".
+```
+ngược lại nếu bạn muốn chạy cho môi trường testing thì chạy lệnh sau:
+
+```
+$ kubectl config use-context testing
+Switched to context "testing".
+```
