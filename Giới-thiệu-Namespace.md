@@ -2,6 +2,9 @@ Trong phần này chúng tôi sẽ chia sẽ các bạn khái niệm namespace, 
 
 Nếu bạn nào làm lập trình thì có lẽ khái niệm namespace không xa lạ gì. Mặc định khi bạn cài thì Kubernetes đã tạo sẵng cho bạn một namespace là `default` và `kube-public`, `kube-system`, bạn có thể xác nhận nó thông qua lệnh sau
 
+### Tại sao lại phải dùng namespace
+Như những lý do trên chúng tôi đã nêu trên, thì việc dùng namespace sẽ giúp cho các bạn tiết kiệm chi phí server và dễ quản lý hơn, cũng code base của bạn sẽ trực quan, mặc định kubernetes cung cấp cho 2 namespace
+
 ```
 $ kubectl get namespaces
 NAME           STATUS    AGE
@@ -9,6 +12,8 @@ default        Active    61d
 kube-public    Active    61d
 kube-system    Active    61d
 ```
+với kube-public và kube-system thì nó chứa các service và pod của thành phần chính kubernetes cluster do đó chúng ta không nên can thiệp vào namespace này, còn namespace default là nơi chúng ta sẽ tạo pod và service nhưng chúng tôi khuyên bạn ko bên dùng nó mà hãy tạo mới.
+
 ### Tạo một namespace mới
 
 Bạn tạo một tập tin namespace-dev.json với nội dung như sau:
