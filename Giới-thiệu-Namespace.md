@@ -96,3 +96,33 @@ ngược lại nếu bạn muốn chạy cho môi trường testing thì chạy 
 $ kubectl config use-context testing
 Switched to context "testing".
 ```
+### Kiểm tra lại
+Để xác nhận mọi thứ đều làm việc ok, thì chúng tối tạo một pod với nội dung như sau(test-pod.yaml):
+
+```
+kind: Pod
+apiVersion: v1
+metadata:
+  name: test-pod
+spec:
+  containers:
+  - name: test-pod
+    image: gcr.io/google_containers/busybox:1.24
+    command:
+      - "/bin/sh"
+    args:
+      - "-c"
+      - "echo Gsviec awesome && tail -f /dev/null"
+  restartPolicy: "Never"
+```
+sau đó deploy lại bằng lệnh sau
+
+```
+kubectl apply -f test-pod.yaml 
+```
+Bạn có thể mở trang quản lý kubernetes lên để xem pod mà bạn đã tạo, trong trường hợp của tôi là đang ở namespace là testing
+
+![dashboard kube](https://user-images.githubusercontent.com/1762691/47011240-a1bca200-d16b-11e8-9df7-b03673eae0c2.jpg)
+
+### Kết luận
+Trong phần này chúng tôi đã giới thiệu các bạn khái niệm căn bản về namespace của kubernetes huy vọng bạn thấy hữu ích.
