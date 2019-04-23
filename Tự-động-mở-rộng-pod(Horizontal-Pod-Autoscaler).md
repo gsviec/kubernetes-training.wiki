@@ -44,3 +44,29 @@ Hiện tại pod chúng ta đã chạy, bây giờ chúng ta hãy autoscaler b�
 #kubectl autoscale deployment deployment --cpu-percent=50 --min=1 --max=10
 kubectl autoscale deployment hpa-example --cpu-percent=50 --min=1 --max=10
 ```
+Hãy kiểm tra lại bạn đã tạo auto scale thành công chưa:
+
+```
+$ kubectl get hpa
+NAME          REFERENCE                TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
+hpa-example   Deployment/hpa-example   0%/50%    1         10        1          3h27m
+thien at thien in ~
+```
+Ok chúng ta cùng kiểm tra xem nó có làm việc không bằng cách cho chạy một vòng lặp bash shell như sau, có 2 cách để chạy bash shell này:
+
+Cách 1: Là bạn truy cập service này bên ngoài kubenertes bằng lệnh sau
+```
+$ kubectl get svc  |grep hpa
+hpa-example                     NodePort    10.106.66.197    <none>        80:31394/TCP                    3h59m
+```
+sau đó bạn gõ lệnh này
+
+```
+while true; do wget -q -O- http://192.168.10.10:31394; done
+```
+Cách 2: Là bạn truy cập service này bên trong kuberntes 
+
+```
+kubectl run -i --tty load-generator --image=busybox /bin/sh
+# while true; do wget -q -O- http://hpa-example; done
+```
