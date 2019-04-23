@@ -68,5 +68,18 @@ Cách 2: Là bạn truy cập service này bên trong kuberntes
 
 ```
 kubectl run -i --tty load-generator --image=busybox /bin/sh
-# while true; do wget -q -O- http://hpa-example; done
+while true; do wget -q -O- http://hpa-example; done
+```
+Với khoảng vài phút thì bạn sẽ thấy kết quả như sau:
+
+```
+$ kubectl get hpa -w
+NAME          REFERENCE                TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
+hpa-example   Deployment/hpa-example   0%/50%    1         10        1          3h30m
+hpa-example   Deployment/hpa-example   150%/50%   1     10    1     3h31m
+hpa-example   Deployment/hpa-example   150%/50%   1     10    3     3h32m
+hpa-example   Deployment/hpa-example   64%/50%   1     10    3     3h32m
+hpa-example   Deployment/hpa-example   67%/50%   1     10    3     3h33m
+hpa-example   Deployment/hpa-example   67%/50%   1     10    5     3h34m
+hpa-example   Deployment/hpa-example   49%/50%   1     10    5     3h34m
 ```
