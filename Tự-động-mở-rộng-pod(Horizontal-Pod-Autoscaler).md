@@ -7,7 +7,19 @@ git clone https://github.com/kubernetes-incubator/metrics-server.git
 kubectl create -f deploy/1.8+/
 
 ```
-Sau khi bạn cấu hình metric cho kube xong, thì bạn tạo một deployment hpa như sau:
+Nếu như bạn nào triển khai trên AWS bởi EKS hoặc Google GKE sẽ không bị gặp lỗi `Metrics server issue with hostname resolution of kubelet and apiserver unable to communicate with metric-server clusterIP`, nhưng nếu bạn dùng kubeadm để cài đặt trên bare metal sẽ gặp lỗi đó, thì chỉ việc thêm:
+```
+command:
+   - /metrics-server
+   - --kubelet-insecure-tls
+   - --kubelet-preferred-address-types=InternalIP
+```
+vào tập tin *metrics-server-deployment.yaml*  và sau đó deploy lại
+
+```
+kubectl apply -f deploy/1.8+/
+```
+Chúng tôi nghĩ tới bước này thì các bạn đã cấu hình song metric cho kube:) Sau khi bạn cấu hình metric cho kube xong, thì bạn tạo một deployment hpa như sau:
 
 ```
 kubectl apply -f https://raw.githubusercontent.com/gsviec/kubernetes-training/master/deployments/hpa-example.yaml
