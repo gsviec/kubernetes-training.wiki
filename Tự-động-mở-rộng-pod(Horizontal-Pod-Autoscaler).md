@@ -24,3 +24,23 @@ Chúng tôi nghĩ tới bước này thì các bạn đã cấu hình song metri
 ```
 kubectl apply -f https://raw.githubusercontent.com/gsviec/kubernetes-training/master/deployments/hpa-example.yaml
 ```
+Trong demo trên chúng tôi chạy đơn giản là vòng lặp để tăng CPU, với một đoạn script php
+
+```
+<?php
+  $x = 0.0001;
+  for ($i = 0; $i <= 1000000; $i++) {
+	$x += sqrt($x);
+	echo "OK!";
+  }	
+?>
+```
+Sau khi bạn deploy xong thì bạn đăng nhập vào  trang quản trị kubernetes bạn sẽ thấy kết quả giống như thế này
+![demo auto scale pod](https://gsviec.com/blog/wp-content/uploads/2019/04/Screenshot_2019-04-23-Pods-Kubernetes-Dashboard.png)
+### Tạo pod tự động(Horizontal Pod Autoscaler)
+Hiện tại pod chúng ta đã chạy, bây giờ chúng ta hãy autoscaler bằng `kubectl`, trong ví dụ dưới đây chúng tôi muốn khi CPU mà tăng lên 50% của một pod, thì sẽ phải tự tạo thêm 1 pod, và giá trị tăng tối đa của pod là 10.
+
+```
+#kubectl autoscale deployment deployment --cpu-percent=50 --min=1 --max=10
+kubectl autoscale deployment hpa-example --cpu-percent=50 --min=1 --max=10
+```
