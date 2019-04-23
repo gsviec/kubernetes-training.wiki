@@ -83,3 +83,7 @@ hpa-example   Deployment/hpa-example   67%/50%   1     10    3     3h33m
 hpa-example   Deployment/hpa-example   67%/50%   1     10    5     3h34m
 hpa-example   Deployment/hpa-example   49%/50%   1     10    5     3h34m
 ```
+Bạn cũng có thể xem demo video của chúng tôi tại đây 
+[![asciicast](https://asciinema.org/a/242317.svg)](https://asciinema.org/a/242317)
+
+Nice, bạn đã cấu hình và chạy cơ bản thành công auto scale trên kuberntes, nếu bạn nào có thắc mắc gì hãy để bình luận bên dưới chúng tôi sẽ trả lời.
