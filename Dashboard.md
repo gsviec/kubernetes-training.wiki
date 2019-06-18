@@ -24,6 +24,12 @@ subjects:
 ```
 kubectl apply -f dashboard.yaml 
 ```
+```
 kubectl edit  deployment kubernetes-dashboard -n kube-system
+```
+Thây đổi 
+
+```
 enable-skip-login=true
+```
 https://github.com/kubernetes/dashboard/wiki/Dashboard-arguments
