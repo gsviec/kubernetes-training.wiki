@@ -33,3 +33,9 @@ Thây đổi
 enable-skip-login=true
 ```
 https://github.com/kubernetes/dashboard/wiki/Dashboard-arguments
+
+Mở port
+
+```
+kubectl -n kube-system edit service kubernetes-dashboard
+```
